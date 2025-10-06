@@ -1,0 +1,34 @@
+package ru.melolchik.coursesapp.presentation
+
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.ListAdapter
+import androidx.viewbinding.ViewBinding
+import ru.melolchik.coursesapp.R
+import ru.melolchik.coursesapp.databinding.ItemholderCourseItemBinding
+import ru.melolchik.coursesapp.domain.CourseItem
+
+class CourseListAdapter : ListAdapter<CourseItem, CourseItemViewHolder>(CourseItemDiffCallback()) {
+
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CourseItemViewHolder {
+        ///val layout = R.layout.itemholder_course_item
+        val binding = ItemholderCourseItemBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false)
+        return CourseItemViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: CourseItemViewHolder, position: Int) {
+        val binding = holder.binding
+        val item = getItem(position)
+        Log.d("MainFragment", "onBindViewHolder = $item")
+        binding.imageCover.setImageResource(item.imageId)
+        binding.titleTextView.text = item.title
+        binding.descriptionTextView.text = item.description
+
+
+    }
+}
