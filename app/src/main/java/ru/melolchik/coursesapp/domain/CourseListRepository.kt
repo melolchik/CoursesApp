@@ -2,6 +2,6 @@ package ru.melolchik.coursesapp.domain
 
 import androidx.lifecycle.LiveData
 
-interface CourseListRepository {
-    fun getList() : LiveData<List<CourseItem>>
+public interface CourseListRepository {
+    suspend fun getList() : List<CourseItem>
 }

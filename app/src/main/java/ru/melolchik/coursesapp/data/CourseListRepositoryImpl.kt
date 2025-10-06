@@ -1,24 +1,18 @@
 package ru.melolchik.coursesapp.data
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import ru.melolchik.coursesapp.data.mapper.CourseMapper
+import ru.melolchik.coursesapp.data.network.NetworkFactory
 import ru.melolchik.coursesapp.domain.CourseItem
 import ru.melolchik.coursesapp.domain.CourseListRepository
 
-class CourseListRepositoryImpl : CourseListRepository {
+class CourseListRepositoryImpl(
+    val apiFactory : NetworkFactory,
+    val mapper: CourseMapper
+) : CourseListRepository {
 
-    private val _courseListLiveData = MutableLiveData<List<CourseItem>>()
-    private val courseListLiveData : LiveData<List<CourseItem>> = _courseListLiveData
 
-    init {
-        val list = mutableListOf<CourseItem>().apply {
-            repeat(20){
-                add(CourseItem(it))
-            }
-        }
-        _courseListLiveData.value = list
-    }
-    override fun getList(): LiveData<List<CourseItem>> {
-        return courseListLiveData
+    override suspend fun getList(): List<CourseItem> {
+        val contentDto  = apiFactory.apiMethods.loadCourseList()
+        return mapper.mapContentDtoToCourseItemList(contentDto)
     }
 }

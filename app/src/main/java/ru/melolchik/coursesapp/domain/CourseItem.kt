@@ -1,6 +1,8 @@
 package ru.melolchik.coursesapp.domain
 
+import com.google.gson.annotations.SerializedName
 import ru.melolchik.coursesapp.R
+import java.util.Date
 
 /*
 ● id - идентификатор курса
@@ -12,10 +14,14 @@ import ru.melolchik.coursesapp.R
 ● hasLike - признак, добавлен ли курс в избранное
 ● publishDate - дата публикации курса
  */
-data class CourseItem(
+public data class CourseItem(
     val id: Int = 0,
     val title : String = "Course Item Title",
     val description : String = "Course Item Description",
     val imageId : Int = R.drawable.image,
-    val hasLike : Boolean = false
-)
+    val price : String,
+    val rate : String,
+    val startDate : Date,
+    val hasLike : Boolean = false,
+    val publishDate : Date)
+

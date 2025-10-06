@@ -35,7 +35,7 @@ class MainFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this)[MainViewModel::class.java]
         setupRecyclerView()
-        viewModel.courseList.observe(viewLifecycleOwner){
+        viewModel.courseListLiveData.observe(viewLifecycleOwner){
             Log.d("MainFragment", "Observe item list = $it")
             coursesListAdapter.submitList(it)
         }
