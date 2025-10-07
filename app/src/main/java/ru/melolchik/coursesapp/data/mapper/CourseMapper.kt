@@ -3,6 +3,7 @@ package ru.melolchik.coursesapp.data.mapper
 import android.text.TextUtils
 import ru.melolchik.coursesapp.data.model.ContentDto
 import ru.melolchik.coursesapp.domain.CourseItem
+import ru.melolchik.coursesapp.util.TimeUtil
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -26,11 +27,11 @@ class CourseMapper {
                     id = item.id,
                     title = item.title,
                     description = item.text,
-                    price = item.price,
+                    price = item.price + " ₽",
                     rate = item.rate,
-                    startDate = convertFromStringByFormat(item.startDate, DATE_FORMAT) ?: Date(),
+                    startDate = TimeUtil.convertFromStringByFormat(item.startDate, DATE_FORMAT) ?: Date(),
                     hasLike = item.hasLike,
-                    publishDate = convertFromStringByFormat(item.publishDate, DATE_FORMAT)
+                    publishDate = TimeUtil.convertFromStringByFormat(item.publishDate, DATE_FORMAT)
                         ?: Date(),
                 )
             )
@@ -40,14 +41,5 @@ class CourseMapper {
 
     }
 
-    private fun convertFromStringByFormat(date: String, format: String): Date? {
-        if (TextUtils.isEmpty(date)) return null
-        val formatter: SimpleDateFormat = SimpleDateFormat(format, Locale.ENGLISH)
-        return try {
-            formatter.parse(date)
-        } catch (e: ParseException) {
-            // throw new ParseException(e.getMessage() + "\n text: " + date, 0);
-            null
-        }
-    }
+
 }

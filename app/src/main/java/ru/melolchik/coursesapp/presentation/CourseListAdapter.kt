@@ -8,6 +8,7 @@ import androidx.viewbinding.ViewBinding
 import ru.melolchik.coursesapp.R
 import ru.melolchik.coursesapp.databinding.ItemholderCourseItemBinding
 import ru.melolchik.coursesapp.domain.CourseItem
+import ru.melolchik.coursesapp.util.TimeUtil
 
 class CourseListAdapter : ListAdapter<CourseItem, CourseItemViewHolder>(CourseItemDiffCallback()) {
 
@@ -28,6 +29,11 @@ class CourseListAdapter : ListAdapter<CourseItem, CourseItemViewHolder>(CourseIt
         binding.imageCover.setImageResource(item.imageId)
         binding.titleTextView.text = item.title
         binding.descriptionTextView.text = item.description
+        binding.rateTextView.text = item.rate
+
+        val DATE_FORMAT = "dd MMMM yyyy"
+        binding.dateTextView.text = TimeUtil.convertDate(item.startDate, DATE_FORMAT)
+        binding.priceTextView.text = item.price
 
 
     }

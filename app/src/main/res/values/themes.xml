@@ -12,6 +12,34 @@
         <item name="android:fontFamily">roboto</item>
         <item name="android:textColor">@color/white</item>
     </style>
+
+    <style name = "CourseItem.Description" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">roboto</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name = "CourseItem.Price" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">roboto</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name = "CourseItem.Rate" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">roboto</item>
+        <item name="android:textColor">@color/color_text_on_caver</item>
+        <item name="android:background">@drawable/bg_round_corner</item>
+    </style>
+
+    <style name = "CourseItem.Date" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">roboto</item>
+        <item name="android:textColor">@color/color_text_on_caver</item>
+        <item name="android:background">@drawable/bg_round_corner</item>
+    </style>
 </resources>
 
 

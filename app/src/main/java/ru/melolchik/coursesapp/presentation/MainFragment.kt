@@ -46,6 +46,7 @@ class MainFragment : Fragment() {
         with(recyclerView) {
             coursesListAdapter = CourseListAdapter()
             adapter = coursesListAdapter
+            addItemDecoration(AlignmentItemDecoration(context = this.context))
 //
 //            val list = mutableListOf<CourseItem>().apply {
 //                repeat(20){
