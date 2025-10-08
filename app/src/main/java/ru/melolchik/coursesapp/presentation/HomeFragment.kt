@@ -1,18 +1,22 @@
 package ru.melolchik.coursesapp.presentation
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import ru.melolchik.coursesapp.databinding.FragmentHomeBinding
+import ru.melolchik.coursesapp.domain.HomeScreenState
 
 class HomeFragment : Fragment() {
 
-    private var _binding : FragmentHomeBinding? = null
-    private val binding : FragmentHomeBinding
+    private var _binding: FragmentHomeBinding? = null
+    private val binding: FragmentHomeBinding
         get() = _binding ?: throw RuntimeException("FragmentHomeBinding = null")
 
     private lateinit var coursesListAdapter: CourseListAdapter
@@ -24,7 +28,7 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        _binding = FragmentHomeBinding.inflate(inflater,container,false)
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
 
         return binding.root
     }
@@ -33,10 +37,7 @@ class HomeFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
         setupRecyclerView()
-        viewModel.courseListLiveData.observe(viewLifecycleOwner){
-            Log.d("MainFragment", "Observe item list = $it")
-            coursesListAdapter.submitList(it)
-        }
+        observeData()
     }
 
     private fun setupRecyclerView() {
@@ -45,14 +46,35 @@ class HomeFragment : Fragment() {
             coursesListAdapter = CourseListAdapter()
             adapter = coursesListAdapter
             addItemDecoration(AlignmentItemDecoration(context = this.context))
-//
-//            val list = mutableListOf<CourseItem>().apply {
-//                repeat(20){
-//                    add(CourseItem(it))
-//                }
-//            }
-//            coursesListAdapter.submitList(list.toList())
         }
 
+    }
+
+    private fun observeData() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.state.collect {
+                    when (it) {
+                        is HomeScreenState.CourseList -> {
+                            binding.coursesRecyclerView.visibility = View.VISIBLE
+                            binding.progressBar.visibility = View.GONE
+                            binding.emptyTextView.visibility = View.GONE
+                            coursesListAdapter.submitList(it.list)
+                        }
+
+                        HomeScreenState.Empty -> {
+                            binding.coursesRecyclerView.visibility = View.GONE
+                            binding.progressBar.visibility = View.GONE
+                            binding.emptyTextView.visibility = View.VISIBLE
+                        }
+                        HomeScreenState.Loading -> {
+                            binding.coursesRecyclerView.visibility = View.GONE
+                            binding.progressBar.visibility = View.VISIBLE
+                            binding.emptyTextView.visibility = View.GONE
+                        }
+                    }
+                }
+            }
+        }
     }
 }

@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">CoursesApp</string>
-    <string name="nav_bar_item_home">Главная</string>
-    <string name="nav_bar_item_fav">Избранное</string>
-    <string name="nav_bar_item_person">Аккаунт</string>
+    <string name="nav_bar_item_home">Home</string>
+    <string name="nav_bar_item_fav">Favorite</string>
+    <string name="nav_bar_item_person">Account</string>
+    <string name="home_screen_empty_message">Course list is empty</string>
 </resources>

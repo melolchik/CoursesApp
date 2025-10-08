@@ -1,7 +1,6 @@
 package ru.melolchik.coursesapp.domain
 
-import androidx.lifecycle.LiveData
-
+import kotlinx.coroutines.flow.Flow
 public interface CourseListRepository {
-    suspend fun getList() : List<CourseItem>
+    fun getList() : Flow<List<CourseItem>>
 }
