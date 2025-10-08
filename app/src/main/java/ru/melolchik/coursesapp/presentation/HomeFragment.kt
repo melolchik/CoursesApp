@@ -7,18 +7,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import ru.melolchik.coursesapp.databinding.FragmentMainBinding
-import ru.melolchik.coursesapp.domain.CourseItem
-import java.util.logging.Logger
+import ru.melolchik.coursesapp.databinding.FragmentHomeBinding
 
-class MainFragment : Fragment() {
+class HomeFragment : Fragment() {
 
-    private var _binding : FragmentMainBinding? = null
-    private val binding : FragmentMainBinding
-        get() = _binding ?: throw RuntimeException("FragmentShopItemBinding = null")
+    private var _binding : FragmentHomeBinding? = null
+    private val binding : FragmentHomeBinding
+        get() = _binding ?: throw RuntimeException("FragmentHomeBinding = null")
 
     private lateinit var coursesListAdapter: CourseListAdapter
-    private lateinit var viewModel: MainViewModel
+    private lateinit var viewModel: HomeViewModel
 
 
     override fun onCreateView(
@@ -26,14 +24,14 @@ class MainFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        _binding = FragmentMainBinding.inflate(inflater,container,false)
+        _binding = FragmentHomeBinding.inflate(inflater,container,false)
 
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProvider(this)[MainViewModel::class.java]
+        viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
         setupRecyclerView()
         viewModel.courseListLiveData.observe(viewLifecycleOwner){
             Log.d("MainFragment", "Observe item list = $it")

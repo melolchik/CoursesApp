@@ -3,31 +3,16 @@ package ru.melolchik.coursesapp.presentation
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.launch
-import ru.melolchik.coursesapp.data.CourseListRepositoryImpl
-import ru.melolchik.coursesapp.data.mapper.CourseMapper
-import ru.melolchik.coursesapp.data.network.NetworkFactory
-import ru.melolchik.coursesapp.domain.CourseItem
-import ru.melolchik.coursesapp.domain.GetCourseListUseCase
+import ru.melolchik.coursesapp.domain.HomeState
+import ru.melolchik.coursesapp.domain.MainScreenState
 
 class MainViewModel : ViewModel() {
 
-    private val mapper = CourseMapper()
-    private val repository = CourseListRepositoryImpl(NetworkFactory,mapper)
-    private val getCourseListUseCase = GetCourseListUseCase(repository)
+    private val _state : MutableLiveData<MainScreenState> = MutableLiveData(HomeState)
 
-    private val _courseListLiveData  =  MutableLiveData<List<CourseItem>>()
+    val state : LiveData<MainScreenState> = _state
 
-    val courseListLiveData : LiveData<List<CourseItem>> = _courseListLiveData
-
-    init {
-        viewModelScope.launch {
-            val list = getCourseListUseCase.getList()
-            _courseListLiveData.postValue(list)
-        }
+    fun changeState(state: MainScreenState){
+        _state.value = state
     }
-//    val courseList : LiveData<List<CourseItem>>
-//        get() = getCourseListUseCase.getList()
 }
-

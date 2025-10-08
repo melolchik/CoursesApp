@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-android:layout_width="match_parent"
-android:layout_height="match_parent"
-android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical">
 
 <androidx.fragment.app.FragmentContainerView
     android:id="@+id/content_container"
     android:layout_width="match_parent"
     android:layout_height="0dp"
     android:layout_weight="1"
-    android:name="ru.melolchik.coursesapp.presentation.MainFragment"/>
-<View
-    android:layout_width="match_parent"
-    android:layout_height="100dp"
-    android:background="@color/green"
-    android:backgroundTint="@color/green"
-    />
+    android:name="ru.melolchik.coursesapp.presentation.HomeFragment"/>
+
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu"
+        app:itemTextColor="@color/bottom_nav_color"
+        app:itemIconTint="@color/bottom_nav_color"
+        />
 
 </LinearLayout>

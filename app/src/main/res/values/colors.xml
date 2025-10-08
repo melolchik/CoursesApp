@@ -6,4 +6,6 @@
     <color name="course_card_bg">#24252A</color>
     <color name="color_text_bg">#4D32333A</color>
     <color name="color_text_on_caver">#F2F2F3</color>
+    <color name="bottom_bar_unchecked">#F2F2F3</color>
+    <color name="bottom_bar_checked">#12B956</color>
 </resources>
