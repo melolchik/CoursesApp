@@ -34,6 +34,7 @@ class CourseListAdapter : ListAdapter<CourseItem, CourseItemViewHolder>(CourseIt
         val DATE_FORMAT = "dd MMMM yyyy"
         binding.dateTextView.text = TimeUtil.convertDate(item.startDate, DATE_FORMAT)
         binding.priceTextView.text = item.price
+        binding.likedCheckBox.isChecked = item.hasLike
 
 
     }

@@ -21,6 +21,16 @@
                 android:cropToPadding="false"
                 android:scaleType="centerCrop"
                 android:src="@drawable/image" />
+            <CheckBox
+                android:id="@+id/liked_check_box"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="end"
+                style="@style/CourseItem.LikeCheckBox"
+                android:gravity="center"
+                android:checked="true"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="8dp"/>
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

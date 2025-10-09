@@ -3,10 +3,19 @@
     <style name="Base.Theme.CoursesApp" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="colorSecondary">@color/bottom_bar_checked</item>
+
     </style>
 
     <style name="Theme.CoursesApp" parent="Base.Theme.CoursesApp" />
 
+    <style name = "CourseItem.LikeCheckBox" parent="">
+        <item name="android:button">@drawable/selector_fav_check_box</item>
+        <item name="android:background">@drawable/circle_unchecked</item>
+
+    </style>
     <style name = "CourseItem.Title" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">roboto</item>
