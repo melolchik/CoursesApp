@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:background="@color/course_card_bg">
+        android:background="@color/colorSurface">
 
         <FrameLayout
             android:layout_width="match_parent"

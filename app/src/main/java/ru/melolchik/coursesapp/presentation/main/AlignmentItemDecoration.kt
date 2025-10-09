@@ -1,8 +1,7 @@
-package ru.melolchik.coursesapp.presentation
+package ru.melolchik.coursesapp.presentation.main
 
 import android.content.Context
 import android.graphics.Rect
-import android.util.Log
 import android.view.View
 import androidx.annotation.DimenRes
 import androidx.recyclerview.widget.RecyclerView

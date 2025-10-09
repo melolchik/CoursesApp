@@ -4,4 +4,15 @@
     <string name="nav_bar_item_fav">Избранное</string>
     <string name="nav_bar_item_person">Аккаунт</string>
     <string name="home_screen_empty_message">Список курсов пустой</string>
+    <!--- login  -->
+    <string name="text_sign_in">Вход</string>
+    <string name="text_email">Email</string>
+    <string name="hint_email" translatable="false">example@gmail.com</string>
+    <string name="text_password">Пароль</string>
+    <string name="hint_password">Введите пароль</string>
+    <string name="button_sign_in">Вход</string>
+
+    <string name="text_no_account">Нет аккаунта? Регистрация</string>
+    <string name="text_registration">Регистрация</string>
+    <string name="text_forgot_password">Забыл пароль</string>
 </resources>

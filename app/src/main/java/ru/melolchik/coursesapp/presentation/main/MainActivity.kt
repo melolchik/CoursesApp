@@ -1,16 +1,11 @@
-package ru.melolchik.coursesapp.presentation
+package ru.melolchik.coursesapp.presentation.main
 
 import android.os.Bundle
-import android.view.MenuItem
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.ViewModelProvider
-import com.google.android.material.navigation.NavigationBarView
-import com.google.android.material.navigation.NavigationBarView.*
 import ru.melolchik.coursesapp.R
 import ru.melolchik.coursesapp.databinding.ActivityMainBinding
 import ru.melolchik.coursesapp.domain.FavoriteState

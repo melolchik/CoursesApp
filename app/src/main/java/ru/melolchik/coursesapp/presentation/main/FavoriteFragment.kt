@@ -1,4 +1,4 @@
-package ru.melolchik.coursesapp.presentation
+package ru.melolchik.coursesapp.presentation.main
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import ru.melolchik.coursesapp.databinding.FragmentFavoriteBinding
-import ru.melolchik.coursesapp.databinding.FragmentProfileBinding
 
 class FavoriteFragment: Fragment() {
 

@@ -4,4 +4,16 @@
     <string name="nav_bar_item_fav">Favorite</string>
     <string name="nav_bar_item_person">Account</string>
     <string name="home_screen_empty_message">Course list is empty</string>
+    <!--- login  -->
+    <string name="text_sign_in">Sign in</string>
+    <string name="text_email">Email</string>
+    <string name="hint_email" translatable="false">example@gmail.com</string>
+    <string name="text_password">Password</string>
+    <string name="hint_password">Enter password</string>
+    <string name="button_sign_in">Sign in</string>
+
+    <string name="text_no_account">Don\'t have account? Sign up</string>
+    <string name="text_registration">Sign up</string>
+    <string name="text_forgot_password">Forgot password</string>
+
 </resources>

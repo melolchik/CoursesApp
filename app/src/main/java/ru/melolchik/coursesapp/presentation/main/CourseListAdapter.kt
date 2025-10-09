@@ -1,11 +1,9 @@
-package ru.melolchik.coursesapp.presentation
+package ru.melolchik.coursesapp.presentation.main
 
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
-import androidx.viewbinding.ViewBinding
-import ru.melolchik.coursesapp.R
 import ru.melolchik.coursesapp.databinding.ItemholderCourseItemBinding
 import ru.melolchik.coursesapp.domain.CourseItem
 import ru.melolchik.coursesapp.util.TimeUtil

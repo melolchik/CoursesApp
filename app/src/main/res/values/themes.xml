@@ -4,8 +4,10 @@
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorSurface">@color/colorSurface</item>
         <item name="colorOnSurface">@color/colorOnSurface</item>
         <item name="colorSecondary">@color/bottom_bar_checked</item>
+        <item name="colorSurfaceContainerHighest">@color/light_gray</item>
 
     </style>
 
@@ -19,13 +21,13 @@
     <style name = "CourseItem.Title" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">roboto</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
     </style>
 
     <style name = "CourseItem.Description" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">roboto</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
         <item name="maxLines">2</item>
         <item name="android:ellipsize">end</item>
     </style>
@@ -33,21 +35,48 @@
     <style name = "CourseItem.Price" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textSize">16sp</item>
         <item name="android:fontFamily">roboto</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
     </style>
 
     <style name = "CourseItem.Rate" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">roboto</item>
-        <item name="android:textColor">@color/color_text_on_caver</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
         <item name="android:background">@drawable/bg_round_corner</item>
     </style>
 
     <style name = "CourseItem.Date" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textSize">12sp</item>
         <item name="android:fontFamily">roboto</item>
-        <item name="android:textColor">@color/color_text_on_caver</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
         <item name="android:background">@drawable/bg_round_corner</item>
+    </style>
+
+    <style name="Login.EditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/bg_edittext</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">11dp</item>
+        <item name="android:paddingBottom">11dp</item>
+    </style>
+
+    <style name="Login.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">11dp</item>
+        <item name="android:paddingBottom">11dp</item>
+    </style>
+    <style name="Login.Button.Vk" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button_vk</item>
+        <item name="android:src">@drawable/ic_vk</item>
+
+    </style>
+    <style name="Login.Button.Ok" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button_ok</item>
+        <item name="android:src">@drawable/ic_ok</item>
     </style>
 </resources>
 

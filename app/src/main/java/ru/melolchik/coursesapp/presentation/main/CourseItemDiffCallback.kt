@@ -1,4 +1,4 @@
-package ru.melolchik.coursesapp.presentation
+package ru.melolchik.coursesapp.presentation.main
 
 import androidx.recyclerview.widget.DiffUtil
 import ru.melolchik.coursesapp.domain.CourseItem
