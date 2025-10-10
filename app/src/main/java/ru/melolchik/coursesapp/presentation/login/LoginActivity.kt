@@ -1,5 +1,6 @@
 package ru.melolchik.coursesapp.presentation.login
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
@@ -18,6 +19,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.ViewModelProvider
 import ru.melolchik.coursesapp.R
 import ru.melolchik.coursesapp.databinding.ActivityLoginBinding
+import ru.melolchik.coursesapp.presentation.main.MainActivity
 
 
 class LoginActivity : AppCompatActivity() {
@@ -32,11 +34,14 @@ class LoginActivity : AppCompatActivity() {
         binding = ActivityLoginBinding.inflate(this.layoutInflater)
         setContentView(binding.root)
         viewModel = ViewModelProvider(this)[LoginViewModel::class.java]
-        observeDataValidationState()
+        observeData()
         initEmailField()
         initPasswordField()
         initSignUpClickableText()
         initForgotPasswordClickableText()
+        initLoginButton()
+        initVkButton()
+        initOkButton()
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -45,10 +50,15 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun observeDataValidationState() {
+    private fun observeData() {
         viewModel.dataValidationState.observe(this) {
             Log.d("LoginActivity", "observeDataValidationState = $it")
             binding.loginButton.isEnabled = it
+        }
+
+        viewModel.shouldOpenMainScreen.observe(this){
+            this@LoginActivity.startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+            this@LoginActivity.finish()
         }
     }
 
@@ -67,14 +77,34 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    private fun initLoginButton(){
+        binding.loginButton.setOnClickListener {
+            viewModel.clickOnLoginButton(this@LoginActivity)
+        }
+    }
+
+    private fun initVkButton(){
+        binding.vkButton.setOnClickListener {
+            viewModel.openVkLink(this@LoginActivity)
+        }
+    }
+
+    private fun initOkButton(){
+        binding.okButton.setOnClickListener {
+            viewModel.openOkLink(this@LoginActivity)
+        }
+    }
+
     private fun initSignUpClickableText() {
         val fullText = getString(R.string.text_no_account)
         val ss = SpannableString(fullText)
+        val signUpText = getString(R.string.text_registration)
+        val length = signUpText.length
         val clickableSpan: ClickableSpan = object : ClickableSpan() {
             override fun onClick(textView: View) {
                 Toast.makeText(
                     this@LoginActivity,
-                    "SignUp",
+                    signUpText,
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -84,8 +114,7 @@ class LoginActivity : AppCompatActivity() {
                 ds.isUnderlineText = false
             }
         }
-        val linkString = getString(R.string.text_registration)
-        val length = linkString.length
+
         ss.setSpan(
             clickableSpan,
             fullText.length - 1 - length,
