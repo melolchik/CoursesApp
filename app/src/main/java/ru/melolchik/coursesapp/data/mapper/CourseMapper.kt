@@ -2,6 +2,7 @@ package ru.melolchik.coursesapp.data.mapper
 
 import jakarta.inject.Inject
 import ru.melolchik.coursesapp.data.model.ContentDto
+import ru.melolchik.coursesapp.data.model.CourseDto
 import ru.melolchik.coursesapp.domain.CourseItem
 import ru.melolchik.coursesapp.util.TimeUtil
 import java.util.Date
@@ -14,10 +15,10 @@ class CourseMapper @Inject constructor() {
         const val DATE_FORMAT = "yyyy-MM-dd"
     }
 
-    fun mapContentDtoToCourseItemList(dtoContent: ContentDto): List<CourseItem> {
+    fun mapContentDtoToCourseItemList(items : List<CourseDto>): List<CourseItem> {
         val result = mutableListOf<CourseItem>()
 
-        for (item in dtoContent.items) {
+        for (item in items) {
 
             result.add(
                 CourseItem(

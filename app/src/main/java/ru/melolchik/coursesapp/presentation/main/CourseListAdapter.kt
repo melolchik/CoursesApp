@@ -10,6 +10,7 @@ import ru.melolchik.coursesapp.util.TimeUtil
 
 class CourseListAdapter : ListAdapter<CourseItem, CourseItemViewHolder>(CourseItemDiffCallback()) {
 
+    var onCourseItemLikeChangeListener: ((CourseItem, Boolean) -> Unit)? = null
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CourseItemViewHolder {
         ///val layout = R.layout.itemholder_course_item
@@ -33,6 +34,11 @@ class CourseListAdapter : ListAdapter<CourseItem, CourseItemViewHolder>(CourseIt
         binding.dateTextView.text = TimeUtil.convertDate(item.startDate, DATE_FORMAT)
         binding.priceTextView.text = item.price
         binding.likedCheckBox.isChecked = item.hasLike
+        binding.likedCheckBox.setOnCheckedChangeListener { button, value->
+            Log.d("MainFragment ", "setOnCheckedChangeListener")
+            onCourseItemLikeChangeListener?.invoke(item,value)
+
+        }
 
 
     }

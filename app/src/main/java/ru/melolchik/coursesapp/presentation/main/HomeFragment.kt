@@ -1,6 +1,7 @@
 package ru.melolchik.coursesapp.presentation.main
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,9 +12,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import ru.melolchik.coursesapp.databinding.FragmentHomeBinding
-import ru.melolchik.coursesapp.domain.HomeScreenState
+import ru.melolchik.coursesapp.domain.ContentState
 import ru.melolchik.coursesapp.presentation.CoursesApplication
 import ru.melolchik.coursesapp.presentation.ViewModelFactory
+import ru.melolchik.coursesapp.presentation.main.HomeViewModel.Companion.TAG
 import javax.inject.Inject
 
 class HomeFragment : Fragment() {
@@ -59,6 +61,10 @@ class HomeFragment : Fragment() {
             addItemDecoration(AlignmentItemDecoration(context = this.context))
         }
 
+        coursesListAdapter.onCourseItemLikeChangeListener = { item, value ->
+            Log.d(TAG, "changeLikeForItem $item hasLike = $value")
+             viewModel.changeLikeForItem(item,value)
+        }
     }
 
     private fun observeData() {
@@ -66,19 +72,19 @@ class HomeFragment : Fragment() {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.state.collect {
                     when (it) {
-                        is HomeScreenState.CourseList -> {
+                        is ContentState.List -> {
                             binding.coursesRecyclerView.visibility = View.VISIBLE
                             binding.progressBar.visibility = View.GONE
                             binding.emptyTextView.visibility = View.GONE
                             coursesListAdapter.submitList(it.list)
                         }
 
-                        HomeScreenState.Empty -> {
+                        ContentState.Empty -> {
                             binding.coursesRecyclerView.visibility = View.GONE
                             binding.progressBar.visibility = View.GONE
                             binding.emptyTextView.visibility = View.VISIBLE
                         }
-                        HomeScreenState.Loading -> {
+                        ContentState.Loading -> {
                             binding.coursesRecyclerView.visibility = View.GONE
                             binding.progressBar.visibility = View.VISIBLE
                             binding.emptyTextView.visibility = View.GONE

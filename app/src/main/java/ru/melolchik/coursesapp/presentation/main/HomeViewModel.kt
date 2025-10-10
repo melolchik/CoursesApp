@@ -8,34 +8,47 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
+import ru.melolchik.coursesapp.domain.ChangeLikeUseCase
+import ru.melolchik.coursesapp.domain.CourseItem
 import ru.melolchik.coursesapp.domain.GetCourseListUseCase
-import ru.melolchik.coursesapp.domain.HomeScreenState
+import ru.melolchik.coursesapp.domain.ContentState
 import javax.inject.Inject
 
 class HomeViewModel @Inject constructor(
-    private val getCourseListUseCase : GetCourseListUseCase) : ViewModel() {
+    private val getCourseListUseCase : GetCourseListUseCase,
+    private val changeLikeUseCase: ChangeLikeUseCase) : ViewModel() {
 
 
-    val state: Flow<HomeScreenState> = getCourseListUseCase.getList()
+    val state: Flow<ContentState> = getCourseListUseCase.getList()
         //.filter { it.isNotEmpty() }
         .map {
+            Log.d(FavoriteViewModel.Companion.TAG, "map ")
             if(it.isEmpty()){
-                HomeScreenState.Empty as HomeScreenState
+                ContentState.Empty as ContentState
             }else {
-                HomeScreenState.CourseList(it) as HomeScreenState
+                ContentState.List(it) as ContentState
             }}
         .onStart {
-            emit(HomeScreenState.Loading)
-            Log.d("HomeViewModel", "onStart ")
+            emit(ContentState.Loading)
+            Log.d(TAG, "onStart ")
         }
         .catch {
-            Log.d("HomeViewModel", "catch $it")
+            Log.d(TAG, "catch $it")
         }
         .onEach {
-            Log.d("HomeViewModel", "onEach")
+            Log.d(TAG, "onEach")
         }
         .onCompletion {
-            Log.d("HomeViewModel", "onCompletion $it")
+            Log.d(TAG, "onCompletion $it")
         }
+
+    fun changeLikeForItem(item : CourseItem, hasLike : Boolean)  {
+        Log.d(TAG, "changeLikeForItem $item hasLike = $hasLike")
+        changeLikeUseCase.changeLikeForItem(item,hasLike)
+    }
+
+    companion object{
+        const val TAG = "HomeViewModel"
+    }
 }
 

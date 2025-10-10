@@ -5,6 +5,7 @@ import dagger.BindsInstance
 import dagger.Component
 import ru.melolchik.coursesapp.data.network.NetworkFactory
 import ru.melolchik.coursesapp.presentation.login.LoginActivity
+import ru.melolchik.coursesapp.presentation.main.FavoriteFragment
 import ru.melolchik.coursesapp.presentation.main.HomeFragment
 import ru.melolchik.coursesapp.presentation.main.MainActivity
 
@@ -17,6 +18,8 @@ interface ApplicationComponent {
     fun inject( activity: MainActivity)
 
     fun inject( fragment: HomeFragment)
+
+    fun inject( fragment: FavoriteFragment)
 
     @Component.Factory
     interface Factory {
