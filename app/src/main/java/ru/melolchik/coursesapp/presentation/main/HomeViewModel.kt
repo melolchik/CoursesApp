@@ -8,30 +8,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
-import ru.melolchik.coursesapp.data.CourseListRepositoryImpl
-import ru.melolchik.coursesapp.data.mapper.CourseMapper
-import ru.melolchik.coursesapp.data.network.NetworkFactory
 import ru.melolchik.coursesapp.domain.GetCourseListUseCase
 import ru.melolchik.coursesapp.domain.HomeScreenState
+import javax.inject.Inject
 
-class HomeViewModel : ViewModel() {
+class HomeViewModel @Inject constructor(
+    private val getCourseListUseCase : GetCourseListUseCase) : ViewModel() {
 
-    private val mapper = CourseMapper()
-    private val repository = CourseListRepositoryImpl(NetworkFactory,mapper)
-    private val getCourseListUseCase = GetCourseListUseCase(repository)
-
-//    private val _courseListLiveData  =  MutableLiveData<List<CourseItem>>()
-//
-//    val courseListLiveData : LiveData<List<CourseItem>> = _courseListLiveData
-//
-//    init {
-//        viewModelScope.launch {
-//            val list = getCourseListUseCase.getList()
-//            _courseListLiveData.postValue(list)
-//        }
-//    }
-//    val courseList : LiveData<List<CourseItem>>
-//        get() = getCourseListUseCase.getList()
 
     val state: Flow<HomeScreenState> = getCourseListUseCase.getList()
         //.filter { it.isNotEmpty() }

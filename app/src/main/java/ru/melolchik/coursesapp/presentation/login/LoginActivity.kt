@@ -17,23 +17,36 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.lifecycle.ViewModelProvider
+import dagger.Component
 import ru.melolchik.coursesapp.R
 import ru.melolchik.coursesapp.databinding.ActivityLoginBinding
+import ru.melolchik.coursesapp.presentation.CoursesApplication
+import ru.melolchik.coursesapp.presentation.ViewModelFactory
 import ru.melolchik.coursesapp.presentation.main.MainActivity
+import javax.inject.Inject
 
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
 
-    private lateinit var viewModel: LoginViewModel
+    @Inject
+    lateinit var viewModelFactory : ViewModelFactory
+
+    private val daggerComponent by lazy {
+        (application as CoursesApplication).daggerComponent
+    }
+
+    private val viewModel by lazy {
+        ViewModelProvider(this,viewModelFactory)[LoginViewModel::class.java]
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         //enableEdgeToEdge()
         binding = ActivityLoginBinding.inflate(this.layoutInflater)
         setContentView(binding.root)
-        viewModel = ViewModelProvider(this)[LoginViewModel::class.java]
+        daggerComponent.inject(this)
         observeData()
         initEmailField()
         initPasswordField()

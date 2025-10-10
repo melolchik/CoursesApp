@@ -11,12 +11,24 @@ import ru.melolchik.coursesapp.databinding.ActivityMainBinding
 import ru.melolchik.coursesapp.domain.FavoriteState
 import ru.melolchik.coursesapp.domain.HomeState
 import ru.melolchik.coursesapp.domain.ProfileState
+import ru.melolchik.coursesapp.presentation.CoursesApplication
+import ru.melolchik.coursesapp.presentation.ViewModelFactory
+import javax.inject.Inject
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
-    private lateinit var viewModel: MainViewModel
+    @Inject
+    lateinit var viewModelFactory : ViewModelFactory
+    private val daggerComponent by lazy {
+        (application as CoursesApplication).daggerComponent
+    }
+
+
+    private val viewModel: MainViewModel by lazy {
+        ViewModelProvider(this,viewModelFactory)[MainViewModel::class.java]
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,7 +41,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        viewModel = ViewModelProvider(this)[MainViewModel::class.java]
+        daggerComponent.inject(this)
         initBottomNavMenu()
         viewModel.state.observe(this) { screenState ->
             when(screenState){

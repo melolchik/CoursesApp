@@ -4,7 +4,11 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import ru.melolchik.coursesapp.di.ApplicationScope
+import javax.inject.Inject
 
+
+@ApplicationScope
 object NetworkFactory {
 
     private const val BASE_URL = "https://drive.usercontent.google.com"

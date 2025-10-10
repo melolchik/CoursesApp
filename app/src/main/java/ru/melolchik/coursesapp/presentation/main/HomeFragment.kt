@@ -12,6 +12,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.launch
 import ru.melolchik.coursesapp.databinding.FragmentHomeBinding
 import ru.melolchik.coursesapp.domain.HomeScreenState
+import ru.melolchik.coursesapp.presentation.CoursesApplication
+import ru.melolchik.coursesapp.presentation.ViewModelFactory
+import javax.inject.Inject
 
 class HomeFragment : Fragment() {
 
@@ -19,8 +22,16 @@ class HomeFragment : Fragment() {
     private val binding: FragmentHomeBinding
         get() = _binding ?: throw RuntimeException("FragmentHomeBinding = null")
 
+    @Inject
+    lateinit var viewModelFactory : ViewModelFactory
+
+    private val daggerComponent by lazy {
+        (this.requireActivity().application as CoursesApplication).daggerComponent
+    }
     private lateinit var coursesListAdapter: CourseListAdapter
-    private lateinit var viewModel: HomeViewModel
+    private val viewModel: HomeViewModel by lazy {
+        ViewModelProvider(this, viewModelFactory)[HomeViewModel::class.java]
+    }
 
 
     override fun onCreateView(
@@ -35,7 +46,7 @@ class HomeFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProvider(this)[HomeViewModel::class.java]
+        daggerComponent.inject(this)
         setupRecyclerView()
         observeData()
     }

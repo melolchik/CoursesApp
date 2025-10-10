@@ -1,16 +1,13 @@
 package ru.melolchik.coursesapp.data.mapper
 
-import android.text.TextUtils
+import jakarta.inject.Inject
 import ru.melolchik.coursesapp.data.model.ContentDto
 import ru.melolchik.coursesapp.domain.CourseItem
 import ru.melolchik.coursesapp.util.TimeUtil
-import java.text.ParseException
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 
 
-class CourseMapper {
+class CourseMapper @Inject constructor() {
 
     companion object {
         //"startDate": "2024-05-22",
